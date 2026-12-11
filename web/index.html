@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <title>FLY-Haptics · 八爪鱼 6 Pro</title>
+  <link rel="icon" href="assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M7.5 7h9c2.3 0 3.3 1.6 3.8 3.7l1.1 4.4c.6 2.4-1.5 3.8-3.2 2.4L15 15H9l-3.2 2.5C4.1 18.9 2 17.5 2.6 15.1l1.1-4.4C4.2 8.6 5.2 7 7.5 7Z"/><path d="M6 11h5m-2.5-2.5v5M15 11h.1m2.9 2h.1"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.6 2.4-2 .9L4 5.6 2.3 8.5l1.8 1.7v2.4l-1.8 1.7L4 17.4l2.4-.7 2 .9L9 20h3.5l.6-2.4 2-.9 2.4.7 1.7-3.1-1.7-1.7v-2.4l1.7-1.7-1.7-2.9-2.4.7-2-.9-.6-2.4Z" transform="translate(1 1)"/><circle cx="12" cy="12.5" r="2.8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l3-8 4 16 3-8h6"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 4h5v5m0-5-9 9m7-1v7H5V6h7"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5m6-5v5m-9 1h12v2a6 6 0 0 1-12 0V9Zm6 8v4"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9m-5-6a8 8 0 1 0 10 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1 0-4h13M8 7h7m-7 4h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#workspace" aria-label="FLY-Haptics 首页">
+        <span class="brand-mark"><img src="assets/app-icon.png" alt=""></span>
+        <span><strong>FLY<span>−</span>HAPTICS</strong><small>触觉控制台</small></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#workspace" data-nav="overview" aria-label="触觉调节"><svg><use href="#i-tune"/></svg><span>触觉调节</span></a>
+        <a href="#presets" data-nav="preset-manager" aria-label="预设管理"><svg><use href="#i-grid"/></svg><span>预设管理</span></a>
+        <a href="#gamepad-test" data-nav="tester" aria-label="手柄测试"><svg><use href="#i-target"/></svg><span>手柄测试</span></a>
+        <a href="#drivers" data-nav="settings" aria-label="驱动与设置"><svg><use href="#i-settings"/></svg><span>驱动与设置</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="help-link" href="https://help.flydigi.com/docs/er-lian-jie-zhi-nan-CICi" target="_blank" rel="noopener"><svg><use href="#i-book"/></svg>连接指南<svg class="external"><use href="#i-external"/></svg></a>
+        <div class="side-devices"><div class="side-heading"><span>我的设备</span><output id="device-count">0 台</output></div><div class="side-device"><img class="device-icon" src="assets/apex6-pro-front.webp" alt=""><span><strong>APEX 6 Pro</strong><small><i class="dot" id="side-dot"></i><span id="side-status">检测中</span></small></span></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><span>触觉控制台 <span class="crumb">/</span> <strong id="current-page">触觉调节</strong></span><span class="status-badge" id="app-badge"><i class="dot"></i><span>正在启动</span></span></header>
+      <div class="content">
+        <nav class="workspace-modes" id="workspace-modes" aria-label="触觉模式"><div class="mode-picker"><a href="#workspace" data-workspace="overview">音频触觉</a><a href="#dualsense" data-workspace="dualsense">DualSense 兼容</a></div><a class="game-config-link" href="#games" data-workspace="games"><svg><use href="#i-game"/></svg>游戏配置 <small id="nav-games" hidden></small></a></nav>
+        <section id="overview" class="view" aria-labelledby="overview-title">
+          <div class="page-heading"><div><h1 id="overview-title">触觉调节</h1><p>管理音频触觉、设备状态与四路输出。</p></div><div class="actions"><a href="#gamepad-test" class="button">手柄测试</a><button class="button" id="refresh"><svg><use href="#i-plug"/></svg>重新检测</button></div></div>
+          <div class="dashboard-grid">
+            <section class="card hero" aria-label="八爪鱼 6 Pro">
+              <img class="hero-pad" src="assets/apex6-pro.webp" alt="银色飞智八爪鱼 6 Pro 手柄">
+              <div class="hero-body">
+                <div class="hero-model">FLYDIGI APEX 6 PRO</div>
+                <h2>八爪鱼 6 Pro</h2>
+                <div class="hero-connection"><span class="device-chip" id="device-chip"><i class="dot"></i><span>正在检测</span></span><span id="device-hint">USB-C 有线 / 2.4 GHz 接收器</span></div>
+                <div class="actions hero-actions"><button class="button primary" id="session-action" disabled><svg><use href="#i-power"/></svg><span>启动触觉反馈</span></button><a class="text-link" id="preview-link" href="#preview" hidden>离线试调 <svg><use href="#i-arrow"/></svg></a></div>
+                <p id="session-hint" class="session-hint" aria-live="polite">正在检查引擎与手柄。</p>
+              </div>
+            </section>
+            <section class="card output" aria-labelledby="output-title">
+              <div class="card-title"><div class="title-icon"><svg><use href="#i-tune"/></svg></div><div><h2 id="output-title">四路 VCM 输出</h2><p id="output-mode">音频触觉</p></div></div>
+              <div class="channel-list" id="channels"></div>
+              <div class="output-footer"><span id="output-status">等待引擎</span><a href="#tuning" class="text-link">触觉参数 <svg><use href="#i-arrow"/></svg></a></div>
+            </section>
+            <section class="card signal" id="signal-panel" aria-labelledby="signal-title">
+              <div class="card-title"><div class="title-icon"><svg><use href="#i-wave"/></svg></div><div><h2 id="signal-title">实时触觉状态</h2><p id="signal-source">系统音频</p></div><span class="quiet-badge" id="signal-status">等待音频</span></div>
+              <div class="chart"><span class="chart-label top">+1.0</span><span class="chart-label mid">0.0</span><span class="chart-label bottom">−1.0</span><canvas id="wave" aria-label="最近两秒的音频波形"></canvas><span class="chart-message" id="chart-message">等待音频信号</span></div>
+              <div class="chart-axis"><span>−2.0 s</span><span>−1.0 s</span><span>现在</span></div>
+            </section>
+            <section class="card settings-card" id="gain-panel"><div class="card-title"><div class="title-icon"><svg><use href="#i-tune"/></svg></div><div><h2>握把与扳机增益</h2><p>音频模式下立即生效</p></div></div><div id="gains"></div><label class="field check-row"><input type="checkbox" id="system-audio" disabled>没有匹配游戏时使用系统音频</label><label class="field" id="output-device-field" hidden>触觉输出设备<select id="output-device"></select></label>
+            </section>
+          </div>
+          <section class="card settings-card workspace-tuning" id="tuning-panel"><div class="card-title"><div class="title-icon"><svg><use href="#i-tune"/></svg></div><div><h2>触觉参数</h2><p>编辑音频处理、握把和扳机的参数。</p></div></div><aside class="preview-banner" id="preview-banner" hidden><span><strong>离线试调</strong>　仅供预览，退出后丢弃本次修改。</span><a class="button" href="#workspace">退出试调</a></aside><form id="tuning"><label class="field">处理配置<select id="profile-select" disabled><option value="default">系统默认</option></select></label><div class="fields" id="profile-fields"></div><div class="actions"><button type="submit" class="button primary" id="save-profile" disabled>保存配置</button><button type="button" class="button" id="reload-profile" disabled>还原未保存修改</button><a href="#presets" class="button">预设管理</a></div></form></section>
+        </section>
+        <section id="games" class="view" hidden aria-labelledby="games-title">
+          <div class="page-heading"><div><h1 id="games-title">游戏配置</h1><p>按游戏管理运行模式和音频来源。</p></div><div class="actions"><button class="button" id="import-game">导入 GPack</button><button class="button primary" id="add-game">新增游戏</button></div></div>
+          <section class="card"><div class="section-toolbar"><label class="search"><svg><use href="#i-search"/></svg><input id="game-search" type="search" placeholder="搜索游戏、进程或 ID" aria-label="搜索游戏、进程或 ID"></label><span id="game-count"></span></div><div id="game-list"></div></section>
+        </section>
+        <section id="dualsense" class="view" hidden aria-labelledby="dualsense-title">
+          <div class="page-heading"><div><h1 id="dualsense-title">DS 兼容</h1><p>通过 USBip 将八爪鱼 6 Pro 模拟为 DualSense。</p></div><a class="button primary" href="#ds-test">进入 DS 兼容测试</a></div>
+          <div class="dashboard-grid ds-grid">
+            <section class="card settings-card"><div class="card-title"><div class="title-icon"><svg><use href="#i-game"/></svg></div><div><h2>游戏 DS 模式</h2><p>选中游戏并启用。Fusion 在识别到游戏后切换虚拟手柄。</p></div></div>
+              <div class="ds-game"><label class="field">目标游戏<select id="ds-game" disabled><option value="">等待游戏配置</option></select></label><p class="muted" id="ds-game-mode"></p><div class="actions"><button class="button primary" id="ds-enable" disabled>启用 DS 兼容</button><button class="button" id="ds-disable" disabled>切回游戏音频</button><button class="button" id="ds-gains" disabled>输出强度</button></div></div>
+              <a href="#games" class="text-link">管理游戏识别 <svg><use href="#i-arrow"/></svg></a>
+            </section>
+            <section class="card settings-card"><div class="card-title"><div class="title-icon"><svg><use href="#i-plug"/></svg></div><div><h2>虚拟手柄状态</h2><p id="ds-status-hint">等待 Fusion 引擎</p></div></div>
+              <dl><dt>兼容会话</dt><dd id="ds-status">等待引擎</dd><dt>识别目标</dt><dd id="ds-target">—</dd><dt>触觉数据</dt><dd id="ds-feedback">—</dd><dt>USBip 驱动</dt><dd id="ds-driver-state">待检查</dd></dl>
+              <div class="actions"><button class="button" id="ds-check-driver" disabled>检查 USBip 驱动</button><a class="button" href="#settings">驱动与设置</a></div>
+            </section>
+          </div>
+          <div class="ds-wave" id="ds-wave-host"></div>
+        </section>
+        <section id="preset-manager" class="view" hidden aria-labelledby="preset-page-title">
+          <div class="page-heading"><div><h1 id="preset-page-title">预设管理</h1><p>保存、整理和交换八爪鱼 6 Pro 的触觉参数。</p></div><div class="actions"><button class="button" id="import-profile">导入 JSON</button><button class="button" id="export-profile">导出 JSON</button></div></div>
+          <div class="dashboard-grid settings-grid"><section class="card settings-card"><div class="card-title"><div class="title-icon"><svg><use href="#i-grid"/></svg></div><div><h2>设备预设</h2><p>载入预设后，在「触觉调节」保存配置。</p></div></div><label class="field saved-presets">本机预设<select id="saved-presets" disabled><option value="">暂无预设</option></select></label><div class="actions"><button class="button primary" id="preset-create" disabled>另存为预设</button><button class="button" id="preset-load" disabled>载入</button><button class="button" id="preset-rename" disabled>重命名</button><button class="button" id="preset-delete" disabled>删除</button></div></section>
+            <section class="card presets" aria-labelledby="presets-title"><div class="card-title"><div class="title-icon"><svg><use href="#i-wave"/></svg></div><div><h2 id="presets-title">音频触觉方案</h2><p>应用到系统默认配置</p></div></div><div class="preset-list" id="presets"></div></section></div>
+        </section>
+        <section id="tester" class="view" hidden aria-labelledby="tester-title">
+          <div class="page-heading"><div><h1 id="tester-title">手柄测试</h1><p>检查按键、摇杆与扳机的实时输入。</p></div><button class="button" id="reset-tester">清除测试记录</button></div>
+          <div class="test-modes" aria-label="手柄测试模式"><a class="button" href="#gamepad-test" id="test-native-mode">飞智原生测试</a><a class="button" href="#ds-test" id="test-ds-mode">DS 兼容测试</a></div>
+          <section class="card ds-test-session" id="ds-test-session" hidden aria-label="DS 测试会话"><div><strong id="ds-test-status">等待引擎</strong><p id="ds-test-hint">绑定的游戏进入 DS 模式后可直接测试，也可单独启动测试会话。</p></div><div class="actions"><button class="button primary" id="ds-test-start" disabled>启动 DS 测试会话</button><button class="button" id="ds-test-stop" hidden>结束测试</button><a href="#dualsense" class="button">DS 兼容设置</a></div></section>
+          <div class="dashboard-grid tester-grid">
+            <section class="card test-device"><div class="card-title"><div class="title-icon"><svg><use href="#i-game"/></svg></div><div><h2>设备输入</h2><p id="pad-state">请在手柄上按任意键</p></div></div><img id="test-photo" src="assets/apex6-pro-front.webp" alt="八爪鱼 6 Pro 正面"><svg id="ds-diagram" viewBox="170 90 860 620" role="img" aria-label="DualSense 手柄正面及按键高亮" hidden><image href="assets/controller-dualsense.png" width="1200" height="800"/><g id="ds-markers"></g></svg><div class="test-tools"><select id="pad-select" aria-label="选择手柄" disabled></select><button class="button" id="pad-side">显示背面</button></div><p class="tester-note" id="ds-pad-note" hidden>同型号的实体与虚拟 DualSense 在浏览器里可能显示相同名称。请选中设备并按键确认。</p></section>
+            <section class="card test-controls"><div class="card-title"><div class="title-icon"><svg><use href="#i-target"/></svg></div><div><h2>摇杆轨迹</h2><p id="pad-map">等待浏览器读取手柄</p></div></div><div class="sticks"><div><b>左摇杆</b><canvas width="144" height="144" aria-label="左摇杆轨迹"></canvas><small>—</small></div><div><b>右摇杆</b><canvas width="144" height="144" aria-label="右摇杆轨迹"></canvas><small>—</small></div></div></section>
+            <section class="card test-controls"><div class="card-title"><div class="title-icon"><svg><use href="#i-target"/></svg></div><div><h2>按键与扳机</h2><p>已按过的按键保留标记。</p></div></div><div id="pad-buttons" class="pad-buttons"></div><div class="test-triggers"><label>LT <meter id="input-lt" min="0" max="1" value="0"></meter><output id="value-lt">—</output></label><label>RT <meter id="input-rt" min="0" max="1" value="0"></meter><output id="value-rt">—</output></label></div></section>
+            <section class="card test-controls"><div class="card-title"><div class="title-icon"><svg><use href="#i-wave"/></svg></div><div><h2>马达与扳机测试</h2><p>测试浏览器支持的输出。</p></div></div><div class="actions rumble-actions"><button class="button" data-rumble="left" disabled>左握把／低频</button><button class="button" data-rumble="right" disabled>右握把／高频</button><button class="button" data-rumble="both" id="pad-rumble" disabled>双握把</button><button class="button" data-rumble="leftTrigger" hidden disabled>左扳机</button><button class="button" data-rumble="rightTrigger" hidden disabled>右扳机</button></div><details class="raw-input"><summary>原始输入</summary><pre id="pad-raw">未连接</pre></details></section>
+          </div>
+        </section>
+        <section id="settings" class="view" hidden aria-labelledby="settings-title">
+          <div class="page-heading"><div><h1 id="settings-title">驱动与设置</h1><p>管理 DS 兼容驱动和本地服务。</p></div><button class="button" id="quit">退出控制台</button></div>
+          <div class="dashboard-grid settings-grid">
+            <section class="card settings-card"><div class="card-title"><div class="title-icon"><svg><use href="#i-plug"/></svg></div><div><h2>DS 兼容驱动</h2><p>当前后端为 Fusion 3.2。</p></div></div><div class="driver-row"><div><h3>USB/IP</h3><p>创建虚拟 DualSense 所需。</p></div><span class="quiet-badge" id="driver-state">待检查</span></div><div class="driver-row"><div><h3>HidHide</h3><p>BT-Haptics 用它隐藏实体手柄。当前 Fusion 会话无需此驱动。</p></div><span class="quiet-badge" id="hidhide-state">待检查</span></div><div class="actions"><button class="button" id="driver-check">检查驱动</button><button class="button primary" id="driver-install" hidden>安装 USB/IP</button></div></section>
+            <section class="card settings-card"><div class="card-title"><div class="title-icon"><svg><use href="#i-settings"/></svg></div><div><h2>本机设置</h2><p>登录后可自动驻留托盘。</p></div></div><label class="check-row settings-option"><input type="checkbox" id="start-at-login" disabled>随 Windows 启动</label><label class="check-row"><input type="checkbox" id="record-enabled" disabled>启用本地录制（30 秒）</label><div class="actions"><button class="button" id="record" disabled>开始录制</button></div><p class="muted" id="record-status"></p></section>
+            <details class="card settings-card diagnostics"><summary>运行诊断</summary><p class="muted" id="engine-message">等待引擎</p><dl><dt>版本</dt><dd id="app-version">—</dd><dt>本地地址</dt><dd id="app-address">—</dd><dt>引擎</dt><dd id="setting-engine">—</dd><dt>设备接口</dt><dd id="diagnostic-device">—</dd><dt>数据路径</dt><dd id="data-dir">—</dd></dl></details>
+          </div>
+        </section>
+        <footer class="footer"><span>FLY-Haptics Community</span><span>八爪鱼 6 Pro · Windows</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="game-dialog" aria-labelledby="game-dialog-title"><form id="game-form"><h2 id="game-dialog-title">游戏识别</h2><label class="field">游戏名称<input id="game-name" required maxlength="120"></label><label class="field" id="game-path-field">可执行文件的完整路径<input id="game-path" placeholder="例如 D:\Games\Game.exe"></label><button type="button" class="button" id="browse-game">选择 EXE</button><label class="field" id="game-exes-field">进程名（可用逗号分隔）<input id="game-exes" placeholder="例如 Game.exe"></label><label class="field" id="game-hints-field">路径限定（每行一项，可选）<textarea id="game-hints" rows="2"></textarea></label><div class="actions"><button type="button" class="button" id="cancel-game">取消</button><button type="submit" class="button primary">保存识别</button></div></form></dialog>
+  <dialog id="mode-dialog" aria-labelledby="mode-title"><form id="mode-form"><h2 id="mode-title">模式参数</h2><label class="field">握把强度（百分比）<input type="number" id="mode-grip" min="10" max="200" step="1" required></label><label class="field">扳机强度（百分比）<input type="number" id="mode-trigger" min="10" max="200" step="1" required></label><div class="actions"><button type="button" class="button" id="cancel-mode">取消</button><button class="button primary">保存强度</button></div></form></dialog>
+  <input type="file" accept=".gpack" id="gpack-file" hidden><input type="file" accept=".json,application/json" id="profile-file" hidden>
+  <div id="notice" class="notice" role="status" hidden></div>
+</body>
+</html>
